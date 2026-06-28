@@ -37,6 +37,16 @@ int main() {
                 break;
         }
 
+        if (winner == 'X' || winner == 'O') {
+            std::cout << "Выиграл " << winner << std::endl;
+            break;
+        }
+
+        if (winner == 'D') {
+            std::cout << "\nНичья" << std::endl;
+            break;
+        }
+
         std::cout << moveChar << " выберите клетку от одного от девяти включительно: ";
         std::cin >> move;
 
@@ -45,13 +55,6 @@ int main() {
         changeBoard(board, ROWS, move, moveChar);
 
         showBoard(board, ROWS);
-
-        if (winner != 'N') {
-            std::cout << "Выиграл " << winner << std::endl;
-            break;
-        } else if (winner == 'D') {
-            std::cout << "Игра закончилась ничьей. Пустых клеток не осталось." << std::endl;
-        }
     }
 
     system("pause");
