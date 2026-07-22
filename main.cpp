@@ -14,8 +14,8 @@ int main() {
         "У кого первее получается совпадение - тот и выиграл\n" <<
         "Клетки, которые помечены как \"*\" это пустые клетки\n" << std::endl;
 
-    const int ROWS = 3;
-    const int COLS = 3;
+    int const ROWS = 3;
+    int const COLS = 3;
 
     int move = 0;
     char moveChar = 'O';
@@ -47,8 +47,12 @@ int main() {
             break;
         }
 
-        std::cout << moveChar << " выберите клетку от одного от девяти включительно: ";
+        std::cout << "\n" << moveChar << " выберите клетку от одного от девяти включительно: ";
         std::cin >> move;
+
+        if (move >= 10 || move <= 0) {
+            std::cout << "\nВы ввели неккоректный ход. Он будет проигнорирован." << std::endl;
+        }
 
         std::cout << "\nВы выбрали клетку с номером " << move << std::endl;
 
@@ -78,10 +82,6 @@ void showBoard(char arr[][3], int rows) {
 }
 
 void changeBoard(char arr[][3], int rows, int move, char moveChar) {
-    if (move >= 10 || move <= 0) {
-        return;
-    }
-
     int row = (move - 1) / 3;
     int col = (move - 1) % 3;
 
